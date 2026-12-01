@@ -8,7 +8,6 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
-import android.widget.Toast
 import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewClientCompat
 
@@ -49,19 +48,7 @@ class MainActivity : Activity() {
                 return assetLoader.shouldInterceptRequest(request.url)
             }
 
-            override fun onReceivedError(
-                view: WebView,
-                request: WebResourceRequest,
-                error: android.webkit.WebResourceError
-            ) {
-                if (request.isForMainFrame) {
-                    Toast.makeText(
-                        this@MainActivity,
-                        "Page loading error: ${error.description}",
-                        Toast.LENGTH_LONG
-                    ).show()
-                }
-            }
+
         }
 
         webView.webChromeClient = WebChromeClient()
